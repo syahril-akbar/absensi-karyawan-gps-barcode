@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'logbook' => [
+        'url' => env('LOGBOOK_URL', 'https://logbook.sidaengpumakassar.com'),
+        'internal_url' => env('LOGBOOK_INTERNAL_URL', 'http://127.0.0.1'),
+        'sso_secret' => env('LOGBOOK_SSO_SECRET', ''),
+        'internal_token' => env('LOGBOOK_INTERNAL_TOKEN', ''),
+        'open_time' => env('LOGBOOK_OPEN_TIME', '15:00'),
+        'bypass_on_outage' => (bool) env('LOGBOOK_BYPASS_ON_OUTAGE', false),
+    ],
+
 ];

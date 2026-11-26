@@ -30,6 +30,25 @@
       </div>
     </div>
 
+    {{-- Mode Darurat Logbook --}}
+    <div class="rounded-3xl bg-white p-6 shadow-sm dark:bg-gray-800">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-gray-900 dark:text-white">Mode Darurat Validasi Logbook</h3>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            Aktifkan hanya saat layanan Logbook mengalami gangguan agar pegawai tetap dapat absen keluar.
+            Setiap absen keluar yang dilewati tetap dicatat pada catatan kehadiran.
+          </p>
+        </div>
+        <label class="inline-flex cursor-pointer items-center">
+          <input type="checkbox" class="peer sr-only" wire:model="logbook_bypass_on_outage">
+          <div
+            class="relative h-7 w-12 rounded-full bg-gray-200 transition peer-checked:bg-amber-600 after:absolute after:start-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:translate-x-5">
+          </div>
+        </label>
+      </div>
+    </div>
+
     <div>
       <x-button type="submit" class="w-full justify-center sm:w-auto">
         Simpan Pengaturan

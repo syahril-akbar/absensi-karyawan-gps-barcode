@@ -7,10 +7,12 @@ use App\Models\Attendance;
 use App\Models\Barcode;
 use App\Models\Holiday;
 use App\Models\Shift;
+use App\Services\LogbookIntegrationService;
 use Ballen\Distical\Calculator as DistanceCalculator;
 use Ballen\Distical\Entities\LatLong;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class ScanComponent extends Component
@@ -30,6 +32,8 @@ class ScanComponent extends Component
     public bool $isHolidayToday = false;
 
     public ?string $holidayName = null;
+
+    public array $logbookStatus = [];
 
     protected $listeners = ['profile-completed' => '$refresh'];
 
@@ -86,29 +90,52 @@ class ScanComponent extends Component
                 'status' => $attendance->status,
             ];
         } else {
-            $attendance = $existingAttendance;
+            // Gerbang wajib logbook sebelum absen keluar.
+            $logbookCheck = app(LogbookIntegrationService::class)
+                ->checkDailyLogbookStatus(Auth::user(), date('Y-m-d'));
+            $this->logbookStatus = $logbookCheck;
 
-            // Sudah absen keluar: tolak scan berikutnya, jangan timpa time_out.
-            if (! is_null($attendance->time_out)) {
+            if (! $logbookCheck['can_checkout']) {
+                return $logbookCheck['message'];
+            }
+
+            $attendance = DB::transaction(function () use ($existingAttendance, $logbookCheck) {
+                $locked = Attendance::whereKey($existingAttendance->id)->lockForUpdate()->firstOrFail();
+
+                if (! is_null($locked->time_out)) {
+                    return null;
+                }
+
+                $shift = $locked->shift;
+                $now = Carbon::now();
+                $status = $locked->status;
+
+                if ($shift && $shift->end_time && $now->lt($now->copy()->setTimeFromTimeString($shift->end_time))) {
+                    $status = 'incomplete';
+                }
+
+                $note = $locked->note;
+                if (! empty($logbookCheck['bypassed'])) {
+                    $note = trim(($note ? $note.' ' : '').'[logbook_bypassed]');
+                }
+
+                $locked->update([
+                    'time_out' => $now->format('H:i:s'),
+                    'status' => $status,
+                    'note' => $note,
+                ]);
+
+                return $locked->fresh();
+            });
+
+            if (is_null($attendance)) {
                 return __('Absen keluar sudah tercatat hari ini.');
             }
 
-            $shift = $attendance->shift;
-            $now = Carbon::now();
-            $status = $attendance->status;
-
-            if ($shift && $shift->end_time && $now->lt($now->copy()->setTimeFromTimeString($shift->end_time))) {
-                $status = 'incomplete';
-            }
-
-            $attendance->update([
-                'time_out' => $now->format('H:i:s'),
-                'status' => $status,
-            ]);
             $this->scanResult = [
                 'type' => 'out',
-                'time' => $now->format('H:i:s'),
-                'status' => $status,
+                'time' => $attendance->time_out->format('H:i:s'),
+                'status' => $attendance->status,
             ];
         }
 
@@ -184,9 +211,22 @@ class ScanComponent extends Component
             ->where('date', date('Y-m-d'))->first();
         if ($attendance) {
             $this->setAttendance($attendance);
+            if (is_null($attendance->time_out) && ! $this->isAbsence && ! $this->isHolidayToday) {
+                $this->refreshLogbookStatus();
+            }
         } else {
             $this->shift_id = $this->resolveShiftIdForToday();
         }
+    }
+
+    public function refreshLogbookStatus(): void
+    {
+        if (! Auth::check()) {
+            return;
+        }
+
+        $this->logbookStatus = app(LogbookIntegrationService::class)
+            ->checkDailyLogbookStatus(Auth::user(), date('Y-m-d'));
     }
 
     /**

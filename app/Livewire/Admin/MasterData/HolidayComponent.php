@@ -30,6 +30,7 @@ class HolidayComponent extends Component
     public function create()
     {
         $this->form->store();
+        app(\App\Services\LogbookIntegrationService::class)->syncHolidaysToLogbook();
         $this->creating = false;
         $this->banner(__('Created successfully.'));
     }
@@ -46,6 +47,7 @@ class HolidayComponent extends Component
     public function update()
     {
         $this->form->update();
+        app(\App\Services\LogbookIntegrationService::class)->syncHolidaysToLogbook();
         $this->editing = false;
         $this->banner(__('Updated successfully.'));
     }
@@ -60,6 +62,7 @@ class HolidayComponent extends Component
     public function delete()
     {
         Holiday::find($this->selectedId)->delete();
+        app(\App\Services\LogbookIntegrationService::class)->syncHolidaysToLogbook();
         $this->confirmingDeletion = false;
         $this->selectedId = null;
         $this->deleteName = null;

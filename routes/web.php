@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\ImportExportController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LogbookSsoController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\UserAttendanceController;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,9 @@ Route::middleware([
     'verified',
 ])->group(function () {
 
+
+    Route::get('/logbook/sso', LogbookSsoController::class)
+        ->name('logbook.sso');
 
     // USER AREA
     Route::middleware('user')->group(function () {

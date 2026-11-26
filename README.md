@@ -141,4 +141,28 @@ Pengajuan izin tidak langsung disetujui, melainkan melalui proses approval:
 4. Jika disetujui, data absensi otomatis terisi untuk rentang tanggal tersebut
 5. Karyawan dapat melihat status pengajuannya di halaman Riwayat Izin
 
+### Integrasi Logbook Magang (`logbook.sidaengpumakassar.com`)
+
+Absensi terhubung dengan sistem **Logbook Magang** sebagai *single source of truth* untuk data pegawai, divisi, dan hari libur:
+
+- **Gerbang Absen Keluar:** Mulai pukul `15:00` WITA (`LOGBOOK_OPEN_TIME`), `ScanComponent` memverifikasi bahwa peserta telah mengirim (*submitted*/*approved*) logbook hari ini melalui endpoint internal `GET /api/internal/logbook-status` sebelum mencatat `time_out` (dilindungi transaksi + `lockForUpdate`).
+- **SSO Sekali Klik (`/logbook/sso`):** Peserta dapat membuka form logbook langsung dari kartu status di halaman Scan, sedangkan `admin` dan `superadmin` dapat mengakses dashboard admin Logbook melalui menu sidebar **Kelola Logbook**.
+- **Sinkronisasi Otomatis:** Perubahan/penambahan karyawan (`EmployeeComponent`), divisi (`DivisionComponent`), dan hari libur (`HolidayComponent`) otomatis disinkronkan ke Logbook. Untuk sinkronisasi massal awal jalankan:
+
+  ```sh
+  php artisan logbook:bulk-sync
+  ```
+
+- **Mode Darurat (Bypass):** Admin dapat mengaktifkan **Mode Darurat Validasi Logbook** di menu **Pengaturan Umum** jika layanan Logbook sedang mengalami gangguan; setiap absen keluar yang dilewati ditandai `[logbook_bypassed]` pada catatan kehadiran.
+- **Konfigurasi `.env` Integrasi:**
+
+  ```env
+  LOGBOOK_URL=https://logbook.sidaengpumakassar.com
+  LOGBOOK_INTERNAL_URL=http://127.0.0.1
+  LOGBOOK_SSO_SECRET=...
+  LOGBOOK_INTERNAL_TOKEN=...
+  LOGBOOK_OPEN_TIME=15:00
+  LOGBOOK_BYPASS_ON_OUTAGE=false
+  ```
+
 <!-- ![Aplikasi Web Absensi Karyawan QR Code GPS](./screenshots/hero.png) -->

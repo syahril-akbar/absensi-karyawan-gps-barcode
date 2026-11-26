@@ -313,6 +313,9 @@
         <x-responsive-nav-link href="{{ route('admin.pwa-settings') }}" :active="request()->routeIs('admin.pwa-settings')">
           <span class="flex items-center gap-3"><x-heroicon-o-device-phone-mobile class="h-5 w-5 shrink-0" />Pengaturan PWA</span>
         </x-responsive-nav-link>
+        <x-responsive-nav-link href="{{ route('logbook.sso') }}" target="_blank" rel="noopener noreferrer" :active="false">
+          <span class="flex items-center gap-3"><x-heroicon-o-book-open class="h-5 w-5 shrink-0" />Kelola Logbook</span>
+        </x-responsive-nav-link>
 
         {{-- Akun --}}
         <div class="mt-3 border-t border-gray-100 px-3 pt-3 dark:border-gray-700"></div>

@@ -125,6 +125,59 @@
     </div>
   </div>
 
+  <!-- Status Card: Logbook Harian (Wajib Sebelum Absen Keluar) -->
+  @if ($attendance && is_null($attendance->time_out) && !$isAbsence && !$isHolidayToday)
+    @php
+      $lbReady = (bool) ($logbookStatus['can_checkout'] ?? false);
+      $lbCode = $logbookStatus['code'] ?? 'LOGBOOK_NOT_FOUND';
+      $lbMsg = $logbookStatus['message'] ?? 'Memeriksa status logbook hari ini...';
+      $lbOpenTime = $logbookStatus['open_time'] ?? '15:00';
+      $lbCardStyle = $lbReady
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-100'
+          : ($lbCode === 'LOGBOOK_UNREACHABLE'
+              ? 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-100'
+              : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-100');
+    @endphp
+    <div class="rounded-2xl border p-4 shadow-xs {{ $lbCardStyle }}">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          @if ($lbReady)
+            <x-heroicon-o-check-circle class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          @elseif ($lbCode === 'CHECKOUT_TOO_EARLY')
+            <x-heroicon-o-clock class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+          @else
+            <x-heroicon-o-document-text class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+          @endif
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider opacity-80">
+              Syarat Absen Keluar · Logbook Harian
+            </p>
+            <p class="mt-0.5 text-sm font-semibold">{{ $lbMsg }}</p>
+            @if ($lbCode === 'CHECKOUT_TOO_EARLY')
+              <p class="mt-1 text-xs opacity-80">
+                Pengisian logbook dan absen keluar aktif mulai pukul {{ $lbOpenTime }} WITA.
+              </p>
+            @endif
+          </div>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+          @if ($lbCode !== 'CHECKOUT_TOO_EARLY')
+            <a href="{{ route('logbook.sso') }}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700">
+              <x-heroicon-o-pencil-square class="h-4 w-4" />
+              {{ $lbReady ? 'Buka Logbook' : 'Isi Logbook Sekarang' }}
+            </a>
+          @endif
+          <button type="button" wire:click="refreshLogbookStatus" wire:loading.attr="disabled"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-current/20 bg-white/80 px-3 py-2 text-xs font-semibold transition hover:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800">
+            <x-heroicon-o-arrow-path class="h-4 w-4" wire:loading.class="animate-spin" wire:target="refreshLogbookStatus" />
+            Cek Status
+          </button>
+        </div>
+      </div>
+    </div>
+  @endif
+
   <!-- Messages -->
   <h4 id="scanner-error" class="text-sm font-semibold text-red-500 dark:text-red-400" wire:ignore></h4>
 
@@ -477,6 +530,16 @@
       Livewire.on('reset-error', () => {
         errorMsg.innerHTML = '';
       });
+
+      // Auto-refresh status logbook saat user kembali dari tab Logbook
+      const handleReturnFocus = () => {
+        if (document.visibilityState === 'hidden') return;
+        if ($wire.attendance && !$wire.attendance.time_out) {
+          $wire.refreshLogbookStatus();
+        }
+      };
+      document.addEventListener('visibilitychange', handleReturnFocus);
+      window.addEventListener('focus', handleReturnFocus);
 
       function onAttendanceSuccess(result) {
         scanner.stop();

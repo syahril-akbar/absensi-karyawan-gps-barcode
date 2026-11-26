@@ -69,6 +69,13 @@
         <x-slot name="icon"><x-heroicon-o-device-phone-mobile class="h-5 w-5 shrink-0" /></x-slot>
       </x-sidebar-link>
 
+      {{-- Sistem Terhubung --}}
+      <div x-show="!$store.sidebar.collapsed" x-cloak class="mt-3 border-t border-gray-100 px-2 pb-1 pt-3 dark:border-gray-700"></div>
+      <div x-show="!$store.sidebar.collapsed" x-cloak class="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Sistem Terhubung</div>
+      <x-sidebar-link href="{{ route('logbook.sso') }}" target="_blank" rel="noopener noreferrer" :active="false" label="Kelola Logbook">
+        <x-slot name="icon"><x-heroicon-o-book-open class="h-5 w-5 shrink-0" /></x-slot>
+      </x-sidebar-link>
+
     </nav>
 
     {{-- Footer --}}

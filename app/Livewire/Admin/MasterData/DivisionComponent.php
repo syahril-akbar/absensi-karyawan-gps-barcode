@@ -35,7 +35,8 @@ class DivisionComponent extends Component
             return abort(403);
         }
         $this->validate();
-        Division::create(['name' => $this->name]);
+        $division = Division::create(['name' => $this->name]);
+        app(\App\Services\LogbookIntegrationService::class)->syncUnitToLogbook($division->name);
         $this->creating = false;
         $this->name = null;
         $this->banner(__('Created successfully.'));
@@ -57,7 +58,9 @@ class DivisionComponent extends Component
         }
         $this->validate();
         $division = Division::find($this->selectedId);
+        $oldName = $division->name;
         $division->update(['name' => $this->name]);
+        app(\App\Services\LogbookIntegrationService::class)->syncUnitToLogbook($division->name, $oldName);
         $this->editing = false;
         $this->selectedId = null;
         $this->banner(__('Updated successfully.'));
@@ -85,7 +88,9 @@ class DivisionComponent extends Component
             return;
         }
 
+        $name = $division->name;
         $division->delete();
+        app(\App\Services\LogbookIntegrationService::class)->syncUnitToLogbook($name, null, 'deactivate');
         $this->confirmingDeletion = false;
         $this->selectedId = null;
         $this->deleteName = null;

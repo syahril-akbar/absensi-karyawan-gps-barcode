@@ -44,7 +44,15 @@ class EmployeeComponent extends Component
 
     public function create()
     {
+        $email = $this->form->email;
         $this->form->store();
+        if ($email) {
+            $created = User::where('email', $email)->first();
+            if ($created) {
+                app(\App\Services\LogbookIntegrationService::class)
+                    ->syncUserToLogbook($created, true, true, now('Asia/Makassar')->toDateString());
+            }
+        }
         $this->creating = false;
         $this->banner(__('Created successfully.'));
     }
@@ -62,6 +70,9 @@ class EmployeeComponent extends Component
     public function update()
     {
         $this->form->update();
+        if ($this->form->user) {
+            app(\App\Services\LogbookIntegrationService::class)->syncUserToLogbook($this->form->user->fresh(), true);
+        }
         $this->editing = false;
         $this->banner(__('Updated successfully.'));
     }
@@ -91,6 +102,7 @@ class EmployeeComponent extends Component
         }
 
         $this->form->setUser($user)->delete();
+        app(\App\Services\LogbookIntegrationService::class)->syncUserToLogbook($user, false);
         $this->confirmingDeletion = false;
         $this->banner(__('Deleted successfully.'));
     }

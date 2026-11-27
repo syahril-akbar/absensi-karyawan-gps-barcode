@@ -153,21 +153,19 @@
               Syarat Absen Keluar · Logbook Harian
             </p>
             <p class="mt-0.5 text-sm font-semibold">{{ $lbMsg }}</p>
-            @if ($lbCode === 'CHECKOUT_TOO_EARLY')
+            @if (!$lbReady)
               <p class="mt-1 text-xs opacity-80">
-                Pengisian logbook dan absen keluar aktif mulai pukul {{ $lbOpenTime }} WITA.
+                Logbook sudah bisa diisi atau dicicil setelah absen masuk. Kirim logbook sebelum absen keluar.
               </p>
             @endif
           </div>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-2">
-          @if ($lbCode !== 'CHECKOUT_TOO_EARLY')
-            <a href="{{ route('logbook.sso') }}"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700">
-              <x-heroicon-o-pencil-square class="h-4 w-4" />
-              {{ $lbReady ? 'Buka Logbook' : 'Isi Logbook Sekarang' }}
-            </a>
-          @endif
+          <a href="{{ route('logbook.sso') }}"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700">
+            <x-heroicon-o-pencil-square class="h-4 w-4" />
+            {{ $lbReady ? 'Buka Logbook' : 'Isi / Cicil Logbook' }}
+          </a>
           <button type="button" wire:click="refreshLogbookStatus" wire:loading.attr="disabled"
             class="inline-flex items-center gap-1.5 rounded-lg border border-current/20 bg-white/80 px-3 py-2 text-xs font-semibold transition hover:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800">
             <x-heroicon-o-arrow-path class="h-4 w-4" wire:loading.class="animate-spin" wire:target="refreshLogbookStatus" />

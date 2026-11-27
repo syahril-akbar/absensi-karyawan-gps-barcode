@@ -57,18 +57,6 @@ class LogbookIntegrationService
             ];
         }
 
-        if ($targetDate === $now->toDateString() && $now->format('H:i') < $openTime) {
-            return [
-                'ok' => true,
-                'can_checkout' => false,
-                'code' => 'CHECKOUT_TOO_EARLY',
-                'message' => "Pengisian logbook dan absen keluar baru dibuka mulai pukul {$openTime} WITA.",
-                'status' => 'locked_before_open_time',
-                'open_time' => $openTime,
-                'bypassed' => false,
-            ];
-        }
-
         $publicUrl = (string) config('services.logbook.url');
         $internalUrl = rtrim((string) config('services.logbook.internal_url', 'http://127.0.0.1'), '/');
         $internalToken = (string) config('services.logbook.internal_token', '');

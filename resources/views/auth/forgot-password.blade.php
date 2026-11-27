@@ -5,40 +5,28 @@
     </x-slot>
 
     <h1 class="text-center text-xl font-bold text-gray-900 dark:text-white">Lupa Kata Sandi</h1>
-    <p class="mt-1 text-center text-sm text-gray-500 dark:text-gray-400">
-      {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+    <p class="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
+      Pengaturan ulang kata sandi dilakukan terpusat oleh Administrator demi keamanan akun pegawai dan peserta.
     </p>
 
-    <div class="mt-6">
-      <x-validation-errors class="mb-4 rounded-2xl bg-red-50 px-4 py-3 dark:bg-red-900/30" />
+    @if (session('error'))
+      <div class="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        {{ session('error') }}
+      </div>
+    @endif
+
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+      <p class="font-semibold text-slate-900 dark:text-white">Langkah Pemulihan Akun:</p>
+      <ol class="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed">
+        <li>Hubungi Administrator / Pengelola Absensi Balai dengan menyebutkan nama lengkap dan email/NIP akun Anda.</li>
+        <li>Administrator akan mengatur kata sandi sementara melalui menu <strong>Karyawan</strong>.</li>
+        <li>Setelah berhasil masuk, segera perbarui kata sandi melalui menu <strong>Profil</strong>.</li>
+      </ol>
     </div>
 
-    @session('status')
-      <div class="mb-4 rounded-2xl bg-green-50 px-4 py-3 text-sm font-medium text-green-600 dark:bg-green-900/30 dark:text-green-400">
-        {{ $value }}
-      </div>
-    @endsession
-
-    <form method="POST" action="{{ route('password.email') }}" class="mt-4">
-      @csrf
-
-      <div class="block">
-        <x-label for="email" value="{{ __('Email') }}" />
-        <x-input id="email" class="mt-2 block w-full rounded-xl" type="email" name="email" :value="old('email')"
-          required autofocus autocomplete="username" placeholder="nama@email.com" />
-      </div>
-
-      <x-button class="mt-6 w-full justify-center">
-        {{ __('Email Password Reset Link') }}
-      </x-button>
-    </form>
-
-    <p class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-      Ingat kata sandi?
-      <a href="{{ route('login') }}"
-        class="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline dark:text-indigo-400">
-        {{ __('Log in') }}
-      </a>
-    </p>
+    <a href="{{ route('login') }}"
+      class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+      Kembali ke Halaman Masuk
+    </a>
   </x-authentication-card>
 </x-guest-layout>

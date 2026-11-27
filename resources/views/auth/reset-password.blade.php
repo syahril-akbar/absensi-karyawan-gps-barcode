@@ -23,25 +23,25 @@
       <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
       <div class="block">
-        <x-label for="email" value="{{ __('Email') }}" />
+        <x-label for="email" value="Email" />
         <x-input id="email" class="mt-2 block w-full rounded-xl" type="email" name="email"
           :value="old('email', $request->email)" required autofocus autocomplete="username" placeholder="nama@email.com" />
       </div>
 
       <div class="mt-4">
-        <x-label for="password" value="{{ __('Password') }}" />
+        <x-label for="password" value="Kata Sandi Baru" />
         <x-input id="password" class="mt-2 block w-full rounded-xl" type="password" name="password" required
           autocomplete="new-password" placeholder="••••••••" />
       </div>
 
       <div class="mt-4">
-        <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" />
+        <x-label for="password_confirmation" value="Konfirmasi Kata Sandi" />
         <x-input id="password_confirmation" class="mt-2 block w-full rounded-xl" type="password"
           name="password_confirmation" required autocomplete="new-password" placeholder="••••••••" />
       </div>
 
       <x-button class="mt-6 w-full justify-center">
-        {{ __('Reset Password') }}
+        Simpan Kata Sandi Baru
       </x-button>
     </form>
 
@@ -49,7 +49,7 @@
       Ingat kata sandi?
       <a href="{{ route('login') }}"
         class="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline dark:text-indigo-400">
-        {{ __('Log in') }}
+        Masuk
       </a>
     </p>
   </x-authentication-card>

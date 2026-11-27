@@ -25,6 +25,12 @@ Route::get('/dashboard', fn () => redirect('/'));
 
 Route::get('/manifest.json', [PwaController::class, 'manifest'])->name('pwa.manifest');
 
+Route::post('/forgot-password', function () {
+    return redirect()
+        ->route('password.request')
+        ->with('error', 'Reset kata sandi mandiri dinonaktifkan. Silakan hubungi Administrator.');
+})->middleware('guest')->name('password.email');
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),

@@ -155,16 +155,23 @@
             <p class="mt-0.5 text-sm font-semibold">{{ $lbMsg }}</p>
             @if (!$lbReady)
               <p class="mt-1 text-xs opacity-80">
-                Logbook sudah bisa diisi atau dicicil setelah absen masuk. Kirim logbook sebelum absen keluar.
+                Logbook dapat diisi bertahap setelah absen masuk dan wajib dikirim sebelum absen keluar.
               </p>
             @endif
           </div>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-2">
+          @php
+            $lbBtnLabel = $lbReady
+                ? 'Lihat Logbook'
+                : (in_array($logbookStatus['status'] ?? 'none', ['draft', 'revision_requested'], true)
+                    ? 'Lanjutkan Logbook'
+                    : 'Isi Logbook');
+          @endphp
           <a href="{{ route('logbook.sso') }}"
             class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700">
             <x-heroicon-o-pencil-square class="h-4 w-4" />
-            {{ $lbReady ? 'Buka Logbook' : 'Isi / Cicil Logbook' }}
+            {{ $lbBtnLabel }}
           </a>
           <button type="button" wire:click="refreshLogbookStatus" wire:loading.attr="disabled"
             class="inline-flex items-center gap-1.5 rounded-lg border border-current/20 bg-white/80 px-3 py-2 text-xs font-semibold transition hover:bg-white dark:bg-slate-800/80 dark:hover:bg-slate-800">

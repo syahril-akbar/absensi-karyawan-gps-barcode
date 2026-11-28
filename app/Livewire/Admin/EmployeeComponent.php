@@ -5,6 +5,8 @@ namespace App\Livewire\Admin;
 use App\Livewire\Forms\UserForm;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Jetstream\InteractsWithBanner;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -111,6 +113,18 @@ class EmployeeComponent extends Component
     {
         User::find($userId)?->update(['device_token' => null]);
         $this->banner('Perangkat berhasil direset.');
+    }
+
+    public function resetPassword(string $userId): void
+    {
+        abort_unless(Auth::user()?->isAdmin || Auth::user()?->isSuperadmin, 403);
+
+        $user = User::where('group', 'user')->findOrFail($userId);
+        $user->forceFill([
+            'password' => Hash::make('password'),
+        ])->save();
+
+        $this->banner("Kata sandi {$user->name} berhasil direset menjadi: password");
     }
 
     public function render()

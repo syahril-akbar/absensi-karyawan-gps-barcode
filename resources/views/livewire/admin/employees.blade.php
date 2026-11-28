@@ -153,6 +153,13 @@
                       Reset Perangkat
                     </x-secondary-button>
                   @endif
+                  <x-secondary-button
+                    wire:click="resetPassword('{{ $user->id }}')"
+                    wire:confirm="Reset kata sandi {{ $user->name }} ke default 'password'?"
+                    class="!px-3 text-xs">
+                    <x-heroicon-o-key class="mr-1.5 h-4 w-4" />
+                    Reset Password
+                  </x-secondary-button>
                   <div class="flex gap-2">
                     <x-button wire:click="edit('{{ $user->id }}')">
                       <x-heroicon-o-pencil-square class="mr-1.5 h-4 w-4" />

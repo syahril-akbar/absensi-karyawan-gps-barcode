@@ -23,7 +23,7 @@
           <tr>
             <th scope="col"
               class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">
-              Karyawan
+              Pengguna
             </th>
             <th scope="col"
               class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">
@@ -158,7 +158,7 @@
 
         <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
           <div class="rounded-2xl bg-gray-50 p-4 dark:bg-gray-700">
-            <x-label value="Karyawan" />
+            <x-label value="Pengguna" />
             <p class="mt-1 font-semibold text-gray-900 dark:text-white">{{ $detailRequest->user->name }}</p>
           </div>
           <div class="rounded-2xl bg-gray-50 p-4 dark:bg-gray-700">

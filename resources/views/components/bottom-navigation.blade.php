@@ -83,7 +83,7 @@
             Impor &amp; Ekspor
           </div>
           <x-responsive-nav-link href="{{ route('admin.import-export.users') }}" :active="request()->routeIs('admin.import-export.users')">
-            <span class="flex items-center gap-3"><x-heroicon-o-arrow-down-tray class="h-5 w-5 shrink-0" />Karyawan / Admin</span>
+            <span class="flex items-center gap-3"><x-heroicon-o-arrow-down-tray class="h-5 w-5 shrink-0" />Pengguna / Admin</span>
           </x-responsive-nav-link>
           <x-responsive-nav-link href="{{ route('admin.import-export.attendances') }}" :active="request()->routeIs('admin.import-export.attendances')">
             <span class="flex items-center gap-3"><x-heroicon-o-arrow-up-tray class="h-5 w-5 shrink-0" />Absensi</span>
@@ -132,7 +132,7 @@
         <a href="{{ route('admin.employees') }}"
           class="flex flex-col items-center gap-1 py-2 text-[11px] font-medium {{ request()->routeIs('admin.employees') ? 'font-semibold text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
           <x-heroicon-o-users class="h-5 w-5" />
-          <span>Karyawan</span>
+          <span>Pengguna</span>
         </a>
         <a href="{{ route('admin.leave-requests') }}"
           class="flex flex-col items-center gap-1 py-2 text-[11px] font-medium {{ request()->routeIs('admin.leave-requests') ? 'font-semibold text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">

@@ -5,8 +5,8 @@
         <x-heroicon-o-users class="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Karyawan</h1>
-        <p class="text-sm text-gray-500 dark:text-gray-400">Kelola data karyawan dan akun pengguna</p>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Pengguna</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Kelola data Pengguna dan akun pengguna</p>
       </div>
     </div>
 

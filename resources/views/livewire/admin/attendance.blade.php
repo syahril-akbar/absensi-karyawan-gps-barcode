@@ -173,7 +173,7 @@
               $attendances = $employee->attendances;
             @endphp
             <tr wire:key="{{ $employee->id }}" class="group">
-              {{-- Detail karyawan --}}
+              {{-- Detail Pengguna --}}
               <td class="md:sticky md:left-0 md:z-10 md:shadow-sm bg-white group-hover:bg-gray-50 dark:bg-gray-800 dark:group-hover:bg-gray-700 {{ $class }} text-nowrap">
                 {{ $employee->name }}
               </td>
@@ -371,7 +371,7 @@
       <form id="attendance-edit" wire:submit="updateAttendance">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <x-label for="attendance_user_id" value="Karyawan" />
+            <x-label for="attendance_user_id" value="Pengguna" />
             <x-select id="attendance_user_id" wire:model="attendanceUserId" class="mt-1 block w-full rounded-xl">
               @foreach ($users as $userOption)
                 <option value="{{ $userOption->id }}">{{ $userOption->name }}</option>

@@ -17,7 +17,7 @@
       <x-sidebar-link href="{{ route('admin.attendances') }}" :active="request()->routeIs('admin.attendances')" label="Absensi">
         <x-slot name="icon"><x-heroicon-o-clock class="h-5 w-5 shrink-0" /></x-slot>
       </x-sidebar-link>
-      <x-sidebar-link href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')" label="Karyawan">
+      <x-sidebar-link href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')" label="Pengguna">
         <x-slot name="icon"><x-heroicon-o-users class="h-5 w-5 shrink-0" /></x-slot>
       </x-sidebar-link>
       <x-sidebar-link href="{{ route('admin.leave-requests') }}" :active="request()->routeIs('admin.leave-requests')" label="Ajukan Izin">
@@ -49,7 +49,7 @@
       {{-- Import & Export --}}
       <div x-show="!$store.sidebar.collapsed" x-cloak class="mt-3 border-t border-gray-100 px-2 pb-1 pt-3 dark:border-gray-700"></div>
       <div x-show="!$store.sidebar.collapsed" x-cloak class="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">Impor & Ekspor</div>
-      <x-sidebar-link href="{{ route('admin.import-export.users') }}" :active="request()->routeIs('admin.import-export.users')" label="Karyawan / Admin">
+      <x-sidebar-link href="{{ route('admin.import-export.users') }}" :active="request()->routeIs('admin.import-export.users')" label="Pengguna / Admin">
         <x-slot name="icon"><x-heroicon-o-arrow-down-tray class="h-5 w-5 shrink-0" /></x-slot>
       </x-sidebar-link>
       <x-sidebar-link href="{{ route('admin.import-export.attendances') }}" :active="request()->routeIs('admin.import-export.attendances')" label="Absensi">

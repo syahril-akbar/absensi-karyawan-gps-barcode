@@ -19,7 +19,7 @@
       <p class="font-semibold text-slate-900 dark:text-white">Langkah Pemulihan Akun:</p>
       <ol class="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed">
         <li>Hubungi Administrator / Pengelola Absensi Balai dengan menyebutkan nama lengkap dan email/NIP akun Anda.</li>
-        <li>Administrator akan mengatur kata sandi sementara melalui menu <strong>Karyawan</strong>.</li>
+        <li>Administrator akan mengatur kata sandi sementara melalui menu <strong>Pengguna</strong>.</li>
         <li>Setelah berhasil masuk, segera perbarui kata sandi melalui menu <strong>Profil</strong>.</li>
       </ol>
     </div>

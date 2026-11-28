@@ -5,8 +5,8 @@
         <x-heroicon-o-arrow-up-tray class="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Import & Export Karyawan</h1>
-        <p class="text-sm text-gray-500 dark:text-gray-400">Impor dan ekspor data karyawan/admin</p>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Import & Export Pengguna</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Impor dan ekspor data Pengguna/admin</p>
       </div>
     </div>
 

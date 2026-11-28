@@ -1,16 +1,16 @@
 <div>
   {{-- Header + Aksi --}}
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-sm text-gray-500 dark:text-gray-400">{{ $users->total() }} karyawan terdaftar</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400">{{ $users->total() }} Pengguna terdaftar</p>
     <x-button wire:click="showCreating" class="w-full justify-center sm:w-auto">
       <x-heroicon-o-plus class="mr-2 h-4 w-4" />
-      Tambah Karyawan
+      Tambah Pengguna
     </x-button>
   </div>
 
   {{-- Filter card --}}
   <div class="mt-4 rounded-3xl bg-white p-5 shadow-sm dark:bg-gray-800 sm:p-6">
-    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Filter Karyawan</h3>
+    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Filter Pengguna</h3>
     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <x-label for="division" value="Divisi" />
@@ -186,7 +186,7 @@
   {{-- Hapus --}}
   <x-confirmation-modal wire:model="confirmingDeletion">
     <x-slot name="title">
-      Hapus Karyawan
+      Hapus Pengguna
     </x-slot>
 
     <x-slot name="content">
@@ -209,7 +209,7 @@
     <x-slot name="title">
       <span class="flex items-center gap-2">
         <x-heroicon-o-user-plus class="h-5 w-5 text-indigo-600" />
-        Karyawan Baru
+        Pengguna Baru
       </span>
     </x-slot>
 
@@ -258,9 +258,9 @@
 
         <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <x-label for="name">Nama Karyawan</x-label>
+            <x-label for="name">Nama Pengguna</x-label>
             <x-input id="name" class="mt-1 block w-full rounded-xl" type="text" wire:model="form.name"
-              placeholder="Nama lengkap karyawan" />
+              placeholder="Nama lengkap Pengguna" />
             @error('form.name')
               <x-input-error for="form.name" class="mt-2" message="{{ $message }}" />
             @enderror
@@ -421,7 +421,7 @@
     <x-slot name="title">
       <span class="flex items-center gap-2">
         <x-heroicon-o-pencil-square class="h-5 w-5 text-indigo-600" />
-        Edit Karyawan
+        Edit Pengguna
       </span>
     </x-slot>
 
@@ -469,9 +469,9 @@
 
         <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <x-label for="name">Nama Karyawan</x-label>
+            <x-label for="name">Nama Pengguna</x-label>
             <x-input id="name" class="mt-1 block w-full rounded-xl" type="text" wire:model="form.name"
-              placeholder="Nama lengkap karyawan" />
+              placeholder="Nama lengkap Pengguna" />
             @error('form.name')
               <x-input-error for="form.name" class="mt-2" message="{{ $message }}" />
             @enderror

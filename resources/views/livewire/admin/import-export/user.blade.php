@@ -6,7 +6,7 @@
           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900">
             <x-heroicon-o-arrow-down-tray class="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
           </div>
-          <h3 class="text-lg font-bold text-gray-900 dark:text-white">Ekspor Data Karyawan/Admin</h3>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white">Ekspor Data Pengguna/Admin</h3>
         </div>
         <form wire:submit.prevent="export" class="mt-4">
           <div>
@@ -51,7 +51,7 @@
           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900">
             <x-heroicon-o-arrow-up-tray class="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
           </div>
-          <h3 class="text-lg font-bold text-gray-900 dark:text-white">Impor Data Karyawan/Admin</h3>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white">Impor Data Pengguna/Admin</h3>
         </div>
         <form x-data="{ file: null }" method="post" wire:submit.prevent="import" enctype="multipart/form-data" class="mt-4">
           @csrf

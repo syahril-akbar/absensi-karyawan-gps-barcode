@@ -22,7 +22,7 @@
               {{ __('Absensi') }}
             </x-nav-link>
             <x-nav-link class="hidden md:inline-flex" href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')">
-              {{ __('Karyawan') }}
+              {{ __('Pengguna') }}
             </x-nav-link>
             <x-nav-link class="hidden md:inline-flex" href="{{ route('admin.leave-requests') }}" :active="request()->routeIs('admin.leave-requests')">
               {{ __('Pengajuan Izin') }}
@@ -39,7 +39,7 @@
                 </x-dropdown-link>
                 <x-dropdown-link class="md:hidden" href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')">
                   <x-heroicon-o-users class="mr-2 h-4 w-4 text-gray-400" />
-                  {{ __('Karyawan') }}
+                  {{ __('Pengguna') }}
                 </x-dropdown-link>
                 <x-dropdown-link class="md:hidden" href="{{ route('admin.leave-requests') }}" :active="request()->routeIs('admin.leave-requests')">
                   <x-heroicon-o-envelope-open class="mr-2 h-4 w-4 text-gray-400" />
@@ -93,7 +93,7 @@
               <x-slot name="content">
                 <x-dropdown-link href="{{ route('admin.import-export.users') }}" :active="request()->routeIs('admin.import-export.users')">
                   <x-heroicon-o-arrow-down-tray class="mr-2 h-4 w-4 text-gray-400" />
-                  {{ __('Karyawan') }}/{{ __('Admin') }}
+                  {{ __('Pengguna') }}/{{ __('Admin') }}
                 </x-dropdown-link>
                 <x-dropdown-link href="{{ route('admin.import-export.attendances') }}" :active="request()->routeIs('admin.import-export.attendances')">
                   <x-heroicon-o-arrow-up-tray class="mr-2 h-4 w-4 text-gray-400" />

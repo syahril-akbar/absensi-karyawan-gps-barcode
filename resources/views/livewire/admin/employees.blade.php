@@ -154,8 +154,7 @@
                     </x-secondary-button>
                   @endif
                   <x-secondary-button
-                    wire:click="resetPassword('{{ $user->id }}')"
-                    wire:confirm="Reset kata sandi {{ $user->name }} ke default 'password'?"
+                    wire:click="confirmPasswordReset('{{ $user->id }}', '{{ e($user->name) }}')"
                     class="!px-3 text-xs">
                     <x-heroicon-o-key class="mr-1.5 h-4 w-4" />
                     Reset Password
@@ -207,6 +206,29 @@
 
       <x-danger-button class="ml-2" wire:click="delete" wire:loading.attr="disabled">
         {{ __('Confirm') }}
+      </x-danger-button>
+    </x-slot>
+  </x-confirmation-modal>
+
+  {{-- Konfirmasi Reset Password --}}
+  <x-confirmation-modal wire:model="confirmingPasswordReset">
+    <x-slot name="title">
+      Reset Kata Sandi Pengguna
+    </x-slot>
+
+    <x-slot name="content">
+      Apakah Anda yakin ingin mereset kata sandi <b>{{ $resetPasswordUserName }}</b> ke kata sandi default
+      <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono font-bold text-gray-900 dark:bg-gray-700 dark:text-white">password</code>?
+      Pastikan pengguna segera menggantinya di menu Profil setelah masuk.
+    </x-slot>
+
+    <x-slot name="footer">
+      <x-secondary-button wire:click="$toggle('confirmingPasswordReset')" wire:loading.attr="disabled">
+        Batal
+      </x-secondary-button>
+
+      <x-danger-button class="ml-2" wire:click="executePasswordReset" wire:loading.attr="disabled">
+        Ya, Reset Password
       </x-danger-button>
     </x-slot>
   </x-confirmation-modal>

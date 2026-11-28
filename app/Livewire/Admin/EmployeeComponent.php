@@ -23,6 +23,9 @@ class EmployeeComponent extends Component
     public $confirmingDeletion = false;
     public $selectedId = null;
     public $showDetail = null;
+    public bool $confirmingPasswordReset = false;
+    public ?string $resetPasswordUserId = null;
+    public ?string $resetPasswordUserName = null;
 
     # filter
     public ?string $division = null;
@@ -115,15 +118,31 @@ class EmployeeComponent extends Component
         $this->banner('Perangkat berhasil direset.');
     }
 
-    public function resetPassword(string $userId): void
+    public function confirmPasswordReset(string $userId, string $name): void
     {
         abort_unless(Auth::user()?->isAdmin || Auth::user()?->isSuperadmin, 403);
 
-        $user = User::where('group', 'user')->findOrFail($userId);
+        $this->resetPasswordUserId = $userId;
+        $this->resetPasswordUserName = $name;
+        $this->confirmingPasswordReset = true;
+    }
+
+    public function executePasswordReset(): void
+    {
+        abort_unless(Auth::user()?->isAdmin || Auth::user()?->isSuperadmin, 403);
+
+        if (! $this->resetPasswordUserId) {
+            return;
+        }
+
+        $user = User::where('group', 'user')->findOrFail($this->resetPasswordUserId);
         $user->forceFill([
             'password' => Hash::make('password'),
         ])->save();
 
+        $this->confirmingPasswordReset = false;
+        $this->resetPasswordUserId = null;
+        $this->resetPasswordUserName = null;
         $this->banner("Kata sandi {$user->name} berhasil direset menjadi: password");
     }
 

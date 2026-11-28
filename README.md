@@ -145,8 +145,8 @@ Pengajuan izin tidak langsung disetujui, melainkan melalui proses approval:
 
 Absensi terhubung dengan sistem **Logbook Magang** sebagai *single source of truth* untuk data pegawai, divisi, dan hari libur:
 
-- **Gerbang Absen Keluar:** Mulai pukul `15:00` WITA (`LOGBOOK_OPEN_TIME`), `ScanComponent` memverifikasi bahwa peserta telah mengirim (*submitted*/*approved*) logbook hari ini melalui endpoint internal `GET /api/internal/logbook-status` sebelum mencatat `time_out` (dilindungi transaksi + `lockForUpdate`).
-- **SSO Sekali Klik (`/logbook/sso`):** Peserta dapat membuka form logbook langsung dari kartu status di halaman Scan, sedangkan `admin` dan `superadmin` dapat mengakses dashboard admin Logbook melalui menu sidebar **Kelola Logbook**.
+- **Pengisian Setelah Absen Masuk & Gerbang Absen Keluar:** Segera setelah peserta berhasil absen masuk (`time_in` tercatat), peserta sudah dapat membuka dan mencicil draf logbook hari ini tanpa menunggu jam tertentu (`LOGBOOK_OPEN_TIME=00:00`). Saat peserta melakukan scan absen keluar, `ScanComponent` memverifikasi bahwa peserta telah mengirim (*submitted*/*approved*) logbook hari ini melalui endpoint internal `GET /api/internal/logbook-status` sebelum mencatat `time_out` (dilindungi transaksi + `lockForUpdate`).
+- **SSO Sekali Klik & Status Dinamis (`/logbook/sso`):** Kartu status di halaman Scan menampilkan tombol aksi dinamis sesuai progres logbook (`Isi Logbook`, `Lanjutkan Logbook`, atau `Lihat Logbook`) yang membuka di jendela yang sama (`_self`) agar mulus di PWA. Pengguna `admin` dan `superadmin` dapat mengakses manajemen Logbook melalui menu sidebar **Kelola Logbook**.
 - **Sinkronisasi Otomatis:** Perubahan/penambahan karyawan (`EmployeeComponent`), divisi (`DivisionComponent`), dan hari libur (`HolidayComponent`) otomatis disinkronkan ke Logbook. Untuk sinkronisasi massal awal jalankan:
 
   ```sh
@@ -161,7 +161,7 @@ Absensi terhubung dengan sistem **Logbook Magang** sebagai *single source of tru
   LOGBOOK_INTERNAL_URL=http://127.0.0.1
   LOGBOOK_SSO_SECRET=...
   LOGBOOK_INTERNAL_TOKEN=...
-  LOGBOOK_OPEN_TIME=15:00
+  LOGBOOK_OPEN_TIME=00:00
   LOGBOOK_BYPASS_ON_OUTAGE=false
   ```
 

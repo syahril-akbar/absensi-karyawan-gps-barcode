@@ -192,153 +192,20 @@
 
         <x-theme-toggle class="sm:hidden" />
 
-        @if (!Auth::user()->isAdmin)
-          <form method="POST" action="{{ route('logout') }}" x-data class="flex items-center sm:hidden">
-            @csrf
-            <button type="submit"
-              class="inline-flex items-center justify-center rounded-full p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:outline-none dark:text-gray-500 dark:hover:bg-gray-700 dark:hover:text-gray-300">
-              <x-heroicon-o-arrow-right-start-on-rectangle class="h-5 w-5" />
-            </button>
-          </form>
-        @endif
-
-        <!-- Hamburger (admin only) -->
         @if (Auth::user()->isAdmin)
-          <div class="-me-2 flex items-center sm:hidden">
-            <button @click="open = ! open"
-              class="inline-flex items-center justify-center rounded-full p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:bg-gray-100 focus:text-gray-500 focus:outline-none dark:text-gray-500 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:bg-gray-700 dark:focus:text-gray-300">
-              <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round"
-                  stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                <path :class="{ 'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
-                  stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        @endif
-      </div>
-    </div>
-  </div>
-
-  <!-- Responsive Navigation Menu (admin only) -->
-  @if (Auth::user()->isAdmin)
-    <div :class="{ 'block': open, 'hidden': !open }"
-      class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-100 bg-white/95 backdrop-blur-md dark:border-gray-700 dark:bg-gray-800/95 sm:hidden">
-      <div class="space-y-1 px-3 py-3">
-        {{-- Profil --}}
-        <div class="mb-2 flex items-center gap-3 rounded-2xl bg-gray-50 px-3 py-3 dark:bg-gray-900/50">
-          @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-            <div class="shrink-0">
-              <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}"
-                alt="{{ Auth::user()->name }}" />
-            </div>
-          @else
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
-              {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-            </div>
-          @endif
-          <div class="min-w-0">
-            <div class="truncate text-sm font-bold text-gray-900 dark:text-white">{{ Auth::user()->name }}</div>
-            <div class="truncate text-xs text-gray-500 dark:text-gray-400">{{ Auth::user()->email }}</div>
-          </div>
-        </div>
-
-        {{-- Menu Utama --}}
-        <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-          Menu Utama
-        </div>
-        <x-responsive-nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.dashboard')">
-          <span class="flex items-center gap-3"><x-heroicon-o-squares-2x2 class="h-5 w-5 shrink-0" />Beranda</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.barcodes') }}" :active="request()->routeIs('admin.barcodes')">
-          <span class="flex items-center gap-3"><x-heroicon-o-qr-code class="h-5 w-5 shrink-0" />Barcode</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.attendances') }}" :active="request()->routeIs('admin.attendances')">
-          <span class="flex items-center gap-3"><x-heroicon-o-clock class="h-5 w-5 shrink-0" />Absensi</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.employees') }}" :active="request()->routeIs('admin.employees')">
-          <span class="flex items-center gap-3"><x-heroicon-o-users class="h-5 w-5 shrink-0" />Karyawan</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.leave-requests') }}" :active="request()->routeIs('admin.leave-requests')">
-          <span class="flex items-center gap-3"><x-heroicon-o-envelope-open class="h-5 w-5 shrink-0" />Ajukan Izin</span>
-        </x-responsive-nav-link>
-
-        {{-- Data Master --}}
-        <div class="mt-3 border-t border-gray-100 px-3 pt-3 dark:border-gray-700"></div>
-        <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-          Data Master
-        </div>
-        <x-responsive-nav-link href="{{ route('admin.masters.division') }}" :active="request()->routeIs('admin.masters.division')">
-          <span class="flex items-center gap-3"><x-heroicon-o-building-office class="h-5 w-5 shrink-0" />Divisi</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.masters.job-title') }}" :active="request()->routeIs('admin.masters.job-title')">
-          <span class="flex items-center gap-3"><x-heroicon-o-briefcase class="h-5 w-5 shrink-0" />Jabatan</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.masters.education') }}" :active="request()->routeIs('admin.masters.education')">
-          <span class="flex items-center gap-3"><x-heroicon-o-academic-cap class="h-5 w-5 shrink-0" />Pendidikan</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.masters.shift') }}" :active="request()->routeIs('admin.masters.shift')">
-          <span class="flex items-center gap-3"><x-heroicon-o-bolt class="h-5 w-5 shrink-0" />Shift</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.masters.holiday') }}" :active="request()->routeIs('admin.masters.holiday')">
-          <span class="flex items-center gap-3"><x-heroicon-o-calendar-days class="h-5 w-5 shrink-0" />Hari Libur</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.masters.admin') }}" :active="request()->routeIs('admin.masters.admin')">
-          <span class="flex items-center gap-3"><x-heroicon-o-shield-check class="h-5 w-5 shrink-0" />Manajemen Admin</span>
-        </x-responsive-nav-link>
-
-        {{-- Impor & Ekspor --}}
-        <div class="mt-3 border-t border-gray-100 px-3 pt-3 dark:border-gray-700"></div>
-        <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-          Impor & Ekspor
-        </div>
-        <x-responsive-nav-link href="{{ route('admin.import-export.users') }}" :active="request()->routeIs('admin.import-export.users')">
-          <span class="flex items-center gap-3"><x-heroicon-o-arrow-down-tray class="h-5 w-5 shrink-0" />Karyawan / Admin</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.import-export.attendances') }}" :active="request()->routeIs('admin.import-export.attendances')">
-          <span class="flex items-center gap-3"><x-heroicon-o-arrow-up-tray class="h-5 w-5 shrink-0" />Absensi</span>
-        </x-responsive-nav-link>
-
-        {{-- Pengaturan --}}
-        <div class="mt-3 border-t border-gray-100 px-3 pt-3 dark:border-gray-700"></div>
-        <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-          Pengaturan
-        </div>
-        <x-responsive-nav-link href="{{ route('admin.settings') }}" :active="request()->routeIs('admin.settings')">
-          <span class="flex items-center gap-3"><x-heroicon-o-cog-6-tooth class="h-5 w-5 shrink-0" />Pengaturan Umum</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.office-settings') }}" :active="request()->routeIs('admin.office-settings')">
-          <span class="flex items-center gap-3"><x-heroicon-o-building-office-2 class="h-5 w-5 shrink-0" />Informasi Kantor</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('admin.pwa-settings') }}" :active="request()->routeIs('admin.pwa-settings')">
-          <span class="flex items-center gap-3"><x-heroicon-o-device-phone-mobile class="h-5 w-5 shrink-0" />Pengaturan PWA</span>
-        </x-responsive-nav-link>
-        <x-responsive-nav-link href="{{ route('logbook.sso') }}" target="_blank" rel="noopener noreferrer" :active="false">
-          <span class="flex items-center gap-3"><x-heroicon-o-book-open class="h-5 w-5 shrink-0" />Kelola Logbook</span>
-        </x-responsive-nav-link>
-
-        {{-- Akun --}}
-        <div class="mt-3 border-t border-gray-100 px-3 pt-3 dark:border-gray-700"></div>
-        <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-          Akun
-        </div>
-        <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
-          <span class="flex items-center gap-3"><x-heroicon-o-user-circle class="h-5 w-5 shrink-0" />Profil</span>
-        </x-responsive-nav-link>
-
-        @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
-          <x-responsive-nav-link href="{{ route('api-tokens.index') }}" :active="request()->routeIs('api-tokens.index')">
-            <span class="flex items-center gap-3"><x-heroicon-o-key class="h-5 w-5 shrink-0" />Token API</span>
-          </x-responsive-nav-link>
+          <span class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 sm:hidden">
+            Admin
+          </span>
         @endif
 
-        <form method="POST" action="{{ route('logout') }}" x-data>
+        <form method="POST" action="{{ route('logout') }}" x-data class="flex items-center sm:hidden">
           @csrf
-          <x-responsive-nav-link href="{{ route('logout') }}" @click.prevent="$root.submit();">
-            <span class="flex items-center gap-3"><x-heroicon-o-arrow-right-start-on-rectangle class="h-5 w-5 shrink-0" />Keluar</span>
-          </x-responsive-nav-link>
+          <button type="submit" aria-label="Keluar" title="Keluar"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-600 transition duration-150 ease-in-out hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-rose-900/30 dark:hover:text-rose-300">
+            <x-heroicon-o-arrow-right-start-on-rectangle class="h-4 w-4" />
+          </button>
         </form>
       </div>
     </div>
-  @endif
+  </div>
 </nav>

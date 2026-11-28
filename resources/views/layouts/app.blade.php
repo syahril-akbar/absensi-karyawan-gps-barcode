@@ -37,7 +37,7 @@
 <body class="font-sans antialiased">
   <x-banner />
 
-  <div class="min-h-screen bg-gray-100 pb-16 dark:bg-gray-900 sm:bg-gray-200 sm:pb-0" x-data>
+  <div class="min-h-screen bg-gray-100 pb-20 dark:bg-gray-900 sm:bg-gray-200 sm:pb-0" x-data>
     @livewire('navigation-menu')
 
     <x-admin-sidebar />

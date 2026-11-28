@@ -412,7 +412,7 @@
           </div>
           <div>
             <x-label for="attendance_barcode_id" value="Barcode" />
-            <x-select id="attendance_barcode_id" wire:model="attendanceBarcodeId" class="mt-1 block w-full rounded-xl">
+            <x-select id="attendance_barcode_id" wire:model.live="attendanceBarcodeId" class="mt-1 block w-full rounded-xl">
               <option value="">-</option>
               @foreach ($barcodes as $barcode)
                 <option value="{{ $barcode->id }}">{{ $barcode->name }}</option>

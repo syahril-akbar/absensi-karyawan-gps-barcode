@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Livewire\Traits\AttendanceDetailTrait;
 use App\Models\Attendance;
+use App\Models\Barcode;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -98,6 +99,19 @@ class AttendanceComponent extends Component
         }
 
         $this->editingAttendance = true;
+    }
+
+    public function updatedAttendanceBarcodeId(mixed $value): void
+    {
+        if (! $value) {
+            return;
+        }
+
+        $barcode = Barcode::find((int) $value);
+        if ($barcode) {
+            $this->attendanceLatitude = $barcode->latitude !== null ? (string) $barcode->latitude : null;
+            $this->attendanceLongitude = $barcode->longitude !== null ? (string) $barcode->longitude : null;
+        }
     }
 
     public function updateAttendance(): void

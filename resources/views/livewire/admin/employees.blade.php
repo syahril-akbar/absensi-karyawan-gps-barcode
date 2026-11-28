@@ -233,6 +233,34 @@
     </x-slot>
   </x-confirmation-modal>
 
+  {{-- Popup Berhasil Reset Password --}}
+  <x-dialog-modal wire:model="passwordResetSucceeded" maxWidth="md">
+    <x-slot name="title">
+      <span class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+        <x-heroicon-o-check-circle class="h-6 w-6 shrink-0" />
+        Password Berhasil Direset
+      </span>
+    </x-slot>
+
+    <x-slot name="content">
+      <p class="text-sm text-gray-600 dark:text-gray-300">
+        Kata sandi untuk <b>{{ $resetSuccessName }}</b> telah berhasil direset menjadi:
+      </p>
+      <div class="mt-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center font-mono text-sm font-bold text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+        password
+      </div>
+      <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+        Informasikan kepada pengguna agar segera mengganti kata sandi melalui menu Profil setelah masuk.
+      </p>
+    </x-slot>
+
+    <x-slot name="footer">
+      <x-button wire:click="$set('passwordResetSucceeded', false)">
+        Tutup
+      </x-button>
+    </x-slot>
+  </x-dialog-modal>
+
   {{-- Tambah --}}
   <x-dialog-modal wire:model="creating" maxWidth="2xl">
     <x-slot name="title">

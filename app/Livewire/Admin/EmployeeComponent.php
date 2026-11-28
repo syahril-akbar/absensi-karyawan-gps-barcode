@@ -26,6 +26,8 @@ class EmployeeComponent extends Component
     public bool $confirmingPasswordReset = false;
     public ?string $resetPasswordUserId = null;
     public ?string $resetPasswordUserName = null;
+    public bool $passwordResetSucceeded = false;
+    public ?string $resetSuccessName = null;
 
     # filter
     public ?string $division = null;
@@ -143,6 +145,8 @@ class EmployeeComponent extends Component
         $this->confirmingPasswordReset = false;
         $this->resetPasswordUserId = null;
         $this->resetPasswordUserName = null;
+        $this->resetSuccessName = $user->name;
+        $this->passwordResetSucceeded = true;
         $this->banner("Kata sandi {$user->name} berhasil direset menjadi: password");
     }
 

@@ -16,7 +16,20 @@
       </div>
     </div>
 
-    <div class="mt-6 rounded-3xl bg-white p-6 shadow-sm dark:bg-gray-800">
+    <div class="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-gray-200/70 p-1 dark:bg-gray-800">
+      <a href="{{ route('apply-leave') }}"
+        class="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-indigo-600 shadow-sm dark:bg-gray-700 dark:text-indigo-300">
+        <x-heroicon-o-envelope-open class="h-4 w-4 shrink-0" />
+        <span>Ajukan Izin</span>
+      </a>
+      <a href="{{ route('leave-history') }}"
+        class="flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
+        <x-heroicon-o-document-text class="h-4 w-4 shrink-0" />
+        <span>Riwayat Izin</span>
+      </a>
+    </div>
+
+    <div class="mt-4 rounded-3xl bg-white p-6 shadow-sm dark:bg-gray-800">
       <form action="{{ route('store-leave-request') }}" method="post" enctype="multipart/form-data"
         x-data="{ submitting: false }"
         @submit="if (submitting) { $event.preventDefault(); return false; } submitting = true;">

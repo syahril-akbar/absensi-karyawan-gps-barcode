@@ -62,6 +62,8 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'job_title_id' => $input['job_title_id'],
             ])->save();
         }
+
+        app(\App\Services\LogbookIntegrationService::class)->syncUserToLogbook($user, createIfMissing: false);
     }
 
     /**

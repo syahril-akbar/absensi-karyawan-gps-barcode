@@ -13,14 +13,14 @@
         Riwayat
       </a>
       <a href="{{ route('apply-leave') }}"
-        class="flex flex-col items-center gap-1 py-2 text-xs font-medium {{ request()->routeIs('apply-leave') ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
+        class="flex flex-col items-center gap-1 py-2 text-xs font-medium {{ request()->routeIs('apply-leave', 'leave-history') ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
         <x-heroicon-o-envelope-open class="h-6 w-6" />
-        <span class="whitespace-nowrap">Ajukan Izin</span>
+        <span class="whitespace-nowrap">Izin</span>
       </a>
-      <a href="{{ route('leave-history') }}"
-        class="flex flex-col items-center gap-1 py-2 text-xs font-medium {{ request()->routeIs('leave-history') ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">
-        <x-heroicon-o-document-text class="h-6 w-6" />
-        <span class="whitespace-nowrap">Riwayat Izin</span>
+      <a href="{{ route('logbook.sso') }}"
+        class="flex flex-col items-center gap-1 py-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+        <x-heroicon-o-book-open class="h-6 w-6" />
+        <span class="whitespace-nowrap">Logbook</span>
       </a>
       <a href="{{ route('profile.show') }}"
         class="flex flex-col items-center gap-1 py-2 text-xs font-medium {{ request()->routeIs('profile.show') ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' }}">

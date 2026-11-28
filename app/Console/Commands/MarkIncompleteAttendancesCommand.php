@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Attendance;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class MarkIncompleteAttendancesCommand extends Command
@@ -15,9 +16,30 @@ class MarkIncompleteAttendancesCommand extends Command
 
     public function handle(): int
     {
+        $updated = self::markPastIncomplete();
+        Cache::put(self::cacheKey(Carbon::today()->toDateString()), true, now()->endOfDay());
+
+        $this->info("Berhasil menandai {$updated} absensi sebagai incomplete.");
+
+        return self::SUCCESS;
+    }
+
+    public static function runIfDue(): void
+    {
         $today = Carbon::today()->toDateString();
 
-        $updated = DB::transaction(function () use ($today): int {
+        if (! Cache::add(self::cacheKey($today), true, now()->endOfDay())) {
+            return;
+        }
+
+        self::markPastIncomplete();
+    }
+
+    public static function markPastIncomplete(): int
+    {
+        $today = Carbon::today()->toDateString();
+
+        return DB::transaction(function () use ($today): int {
             return Attendance::query()
                 ->whereDate('date', '<', $today)
                 ->whereNull('time_out')
@@ -27,9 +49,10 @@ class MarkIncompleteAttendancesCommand extends Command
                     'updated_at' => now(),
                 ]);
         });
+    }
 
-        $this->info("Berhasil menandai {$updated} absensi sebagai incomplete.");
-
-        return self::SUCCESS;
+    private static function cacheKey(string $today): string
+    {
+        return "attendance:incomplete_marked:{$today}";
     }
 }

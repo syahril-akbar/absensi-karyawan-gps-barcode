@@ -130,11 +130,12 @@
     @php
       $lbReady = (bool) ($logbookStatus['can_checkout'] ?? false);
       $lbCode = $logbookStatus['code'] ?? 'LOGBOOK_NOT_FOUND';
+      $lbStatus = $logbookStatus['status'] ?? 'none';
       $lbMsg = $logbookStatus['message'] ?? 'Memeriksa status logbook hari ini...';
       $lbOpenTime = $logbookStatus['open_time'] ?? '15:00';
       $lbCardStyle = $lbReady
           ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-100'
-          : ($lbCode === 'LOGBOOK_UNREACHABLE'
+          : (in_array($lbCode, ['LOGBOOK_UNREACHABLE', 'LOGBOOK_INCOMPLETE'], true)
               ? 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-100'
               : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-100');
     @endphp
@@ -143,6 +144,8 @@
         <div class="flex items-start gap-3">
           @if ($lbReady)
             <x-heroicon-o-check-circle class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          @elseif ($lbCode === 'LOGBOOK_INCOMPLETE')
+            <x-heroicon-o-exclamation-circle class="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
           @elseif ($lbCode === 'CHECKOUT_TOO_EARLY')
             <x-heroicon-o-clock class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
           @else
@@ -153,7 +156,7 @@
               Syarat Absen Keluar · Logbook Harian
             </p>
             <p class="mt-0.5 text-sm font-semibold">{{ $lbMsg }}</p>
-            @if (!$lbReady)
+            @if (!$lbReady && $lbCode !== 'LOGBOOK_INCOMPLETE')
               <p class="mt-1 text-xs opacity-80">
                 Logbook dapat diisi bertahap setelah absen masuk dan wajib dikirim sebelum absen keluar.
               </p>
@@ -162,9 +165,9 @@
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-2">
           @php
-            $lbBtnLabel = $lbReady
+            $lbBtnLabel = ($lbReady || $lbStatus === 'incomplete')
                 ? 'Lihat Logbook'
-                : (in_array($logbookStatus['status'] ?? 'none', ['draft', 'revision_requested'], true)
+                : (in_array($lbStatus, ['draft', 'revision_requested'], true)
                     ? 'Lanjutkan Logbook'
                     : 'Isi Logbook');
           @endphp

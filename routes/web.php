@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\MasterDataController;
 use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\ImportExportController;
+use App\Http\Controllers\Admin\LeaveRequestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LogbookSsoController;
 use App\Http\Controllers\PwaController;
@@ -108,9 +109,11 @@ Route::middleware([
             ->name('admin.attendances.report');
 
         // Leave Requests
-        Route::get('/leave-requests', function () {
-            return view('admin.leave-requests.index');
-        })->name('admin.leave-requests');
+        Route::get('/leave-requests', [LeaveRequestController::class, 'index'])
+            ->name('admin.leave-requests');
+
+        Route::get('/leave-requests/report', [LeaveRequestController::class, 'report'])
+            ->name('admin.leave-requests.report');
 
         // Import/Export
         Route::get('/import-export/users', [ImportExportController::class, 'users'])

@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class AttendanceController extends Controller
 {
@@ -132,7 +133,30 @@ class AttendanceController extends Controller
             'start' => $request->date ? null : $start,
             'end' => $request->date ? null : $end
         ])->setPaper($request->month ? 'a3' : 'a4', $request->date ? 'portrait' : 'landscape');
-        return $pdf->stream();
+
+        $filenameParts = ['laporan-absensi'];
+        if ($request->month) {
+            $filenameParts[] = Str::slug(Carbon::parse($request->month)->locale('id')->isoFormat('MMMM-Y'));
+        } elseif ($request->week) {
+            $filenameParts[] = 'minggu-' . $start->format('d-m-Y') . '-sd-' . $end->format('d-m-Y');
+        } elseif ($request->date) {
+            $filenameParts[] = $request->date;
+        }
+        if ($request->division) {
+            $divName = \App\Models\Division::find($request->division)?->name;
+            if ($divName) {
+                $filenameParts[] = 'divisi-' . Str::limit(Str::slug($divName), 30, '');
+            }
+        }
+        if ($request->jobTitle) {
+            $jobName = \App\Models\JobTitle::find($request->jobTitle)?->name;
+            if ($jobName) {
+                $filenameParts[] = 'jabatan-' . Str::limit(Str::slug($jobName), 30, '');
+            }
+        }
+        $filename = rtrim(Str::limit(implode('-', $filenameParts), 140, ''), '-') . '.pdf';
+
+        return $pdf->stream($filename);
         // return $pdf->download();
     }
 

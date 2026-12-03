@@ -120,7 +120,9 @@ test('checkout reminder sends 10 minutes before shift end_time and is idempotent
         ->withArgs(function ($subs, $payload) use ($userNeedsReminder) {
             return $subs->count() === 1
                 && $subs->first()->user_id === $userNeedsReminder->id
-                && str_contains($payload['body'], '10 menit lagi menuju jam pulang (16:00)');
+                && $payload['title'] === 'Pengingat Absen & Logbook'
+                && str_contains($payload['body'], '10 menit lagi menuju jam pulang (16:00)')
+                && str_contains($payload['body'], 'absen pulang dan isi logbook');
         })
         ->andReturn(1);
 

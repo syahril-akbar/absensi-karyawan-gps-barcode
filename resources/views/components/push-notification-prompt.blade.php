@@ -6,10 +6,10 @@
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
         <p class="text-sm font-semibold text-gray-900 dark:text-white">
-          Pengingat Absen Pulang
+          Pengingat Absen & Logbook
         </p>
         <p id="push-status-text" class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
-          Dapatkan notifikasi {{ config('webpush.reminder_minutes_before', 10) }} menit sebelum jam pulang jika Anda belum absen pulang.
+          Dapatkan notifikasi {{ config('webpush.reminder_minutes_before', 10) }} menit sebelum jam pulang untuk absen pulang dan mengisi logbook.
         </p>
       </div>
       <div class="shrink-0">
@@ -67,12 +67,12 @@
           const sub = await reg.pushManager.getSubscription();
 
           if (sub) {
-            statusText.textContent = `Pengingat aktif: notifikasi dikirim ${minutesBefore} menit sebelum jam pulang.`;
+            statusText.textContent = `Pengingat aktif: notifikasi absen pulang & logbook dikirim ${minutesBefore} menit sebelum jam pulang.`;
             btn.textContent = 'Nonaktifkan';
             btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
             btn.classList.add('bg-gray-600', 'hover:bg-gray-700');
           } else {
-            statusText.textContent = `Dapatkan notifikasi ${minutesBefore} menit sebelum jam pulang jika Anda belum absen pulang.`;
+            statusText.textContent = `Dapatkan notifikasi ${minutesBefore} menit sebelum jam pulang untuk absen pulang dan mengisi logbook.`;
             btn.textContent = 'Aktifkan';
             btn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
             btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');

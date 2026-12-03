@@ -68,8 +68,8 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'Pengingat Absen Pulang',
-    body: '10 menit lagi menuju jam pulang. Jangan lupa absen pulang.',
+    title: 'Pengingat Absen & Logbook',
+    body: '10 menit lagi menuju jam pulang. Jangan lupa absen pulang dan isi logbook hari ini.',
     url: '/home',
     tag: 'checkout-reminder',
   };

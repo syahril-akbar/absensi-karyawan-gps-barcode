@@ -52,8 +52,8 @@ class SendCheckoutReminders extends Command
             $delivered = $webPushService->sendToSubscriptions(
                 $attendance->user->pushSubscriptions,
                 [
-                    'title' => 'Pengingat Absen Pulang',
-                    'body' => "{$minutesBefore} menit lagi menuju jam pulang ({$endAt->format('H:i')}). Jangan lupa absen pulang.",
+                    'title' => 'Pengingat Absen & Logbook',
+                    'body' => "{$minutesBefore} menit lagi menuju jam pulang ({$endAt->format('H:i')}). Jangan lupa absen pulang dan isi logbook hari ini.",
                     'url' => '/home',
                     'tag' => 'checkout-reminder-'.$now->toDateString(),
                 ]

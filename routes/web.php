@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ImportExportController;
 use App\Http\Controllers\Admin\LeaveRequestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LogbookSsoController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\UserAttendanceController;
 use Illuminate\Support\Facades\Auth;
@@ -41,6 +42,13 @@ Route::middleware([
 
     Route::get('/logbook/sso', LogbookSsoController::class)
         ->name('logbook.sso');
+
+    Route::get('/push-subscriptions/vapid-public-key', [PushSubscriptionController::class, 'vapidPublicKey'])
+        ->name('push-subscriptions.vapid-public-key');
+    Route::post('/push-subscriptions', [PushSubscriptionController::class, 'store'])
+        ->name('push-subscriptions.store');
+    Route::delete('/push-subscriptions', [PushSubscriptionController::class, 'destroy'])
+        ->name('push-subscriptions.destroy');
 
     // USER AREA
     Route::middleware('user')->group(function () {

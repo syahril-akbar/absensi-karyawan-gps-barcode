@@ -81,6 +81,28 @@
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('{{ asset('sw.js') }}');
         });
+
+        document.addEventListener('submit', async (event) => {
+          const form = event.target;
+          if (!form || !form.action || !form.action.endsWith('/logout')) return;
+          try {
+            const reg = await navigator.serviceWorker.getRegistration();
+            const sub = reg ? await reg.pushManager.getSubscription() : null;
+            if (sub) {
+              const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+              fetch('{{ route('push-subscriptions.destroy') }}', {
+                method: 'DELETE',
+                keepalive: true,
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-CSRF-TOKEN': csrf,
+                },
+                body: JSON.stringify({ endpoint: sub.endpoint }),
+              });
+              sub.unsubscribe().catch(() => {});
+            }
+          } catch (_) {}
+        });
       }
     </script>
   @endif

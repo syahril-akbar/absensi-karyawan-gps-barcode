@@ -22,8 +22,9 @@
       </div>
     </div>
 
-    <div class="mt-6">
+    <div class="mt-6 space-y-3">
       <x-install-prompt />
+      <x-push-notification-prompt />
     </div>
 
     @livewire('scan-component')

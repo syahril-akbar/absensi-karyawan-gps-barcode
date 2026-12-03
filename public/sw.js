@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absensi-pwa-v2';
+const CACHE_NAME = 'absensi-pwa-v3';
 const PRECACHE_URLS = [
   '/manifest.json',
   '/icons/icon-192x192.png',
@@ -31,29 +31,16 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Navigation: network-first, never cache auth pages (avoids stale CSRF token)
+  // Navigation: network-only for dynamic/auth pages with offline fallback (never cache authenticated HTML)
   if (request.mode === 'navigate') {
-    if (
-      url.pathname === '/login' ||
-      url.pathname === '/register' ||
-      url.pathname.startsWith('/password') ||
-      url.pathname.startsWith('/reset-password')
-    ) {
-      return; // Always network-only for auth
-    }
-
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
+      fetch(request).catch(
+        () => new Response('Anda sedang offline. Periksa koneksi internet Anda.', {
+          status: 503,
+          statusText: 'Offline',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
         })
-        .catch(() =>
-          caches.match(request).then((cached) => cached || new Response('Offline', { status: 503, statusText: 'Offline' }))
-        )
+      )
     );
     return;
   }
@@ -77,4 +64,51 @@ self.addEventListener('fetch', (event) => {
 
   // Everything else (dynamic pages, Livewire, API): network only
   return;
+});
+
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'Pengingat Absen Pulang',
+    body: '10 menit lagi menuju jam pulang. Jangan lupa absen pulang.',
+    url: '/home',
+    tag: 'checkout-reminder',
+  };
+
+  if (event.data) {
+    try {
+      payload = { ...payload, ...event.data.json() };
+    } catch (_) {
+      payload.body = event.data.text() || payload.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/icons/icon-192x192.png',
+      badge: '/icons/icon-192x192.png',
+      tag: payload.tag,
+      renotify: true,
+      data: { url: payload.url || '/home' },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/home';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.includes(self.location.origin) && 'focus' in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+    })
+  );
 });

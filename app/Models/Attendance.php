@@ -24,6 +24,7 @@ class Attendance extends Model
         'date',
         'time_in',
         'time_out',
+        'checkout_reminded_at',
         'shift_id',
         'latitude',
         'longitude',
@@ -38,6 +39,7 @@ class Attendance extends Model
             'date' => 'datetime:Y-m-d',
             'time_in' => 'datetime:H:i:s',
             'time_out' => 'datetime:H:i:s',
+            'checkout_reminded_at' => 'datetime',
         ];
     }
 

@@ -124,6 +124,11 @@ class User extends Authenticatable
         return $this->hasMany(Attendance::class);
     }
 
+    public function pushSubscriptions()
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
+
     public function isProfileComplete(): bool
     {
         if ($this->group !== 'user') {
